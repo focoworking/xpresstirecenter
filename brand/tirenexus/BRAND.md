@@ -3,7 +3,7 @@
 Manual completo navegable: `brandbook.html` (se publica como artifact/página estática).
 Tokens: `tokens/tokens.json`, `tokens/tokens.css`. Logotipos: `logo/`.
 
-**Naturaleza de la marca.** TireNexus es la cara mayorista B2B: distribución de llanta comercial,
+**Naturaleza de la marca.** TireNexus es la cara mayorista B2B: distribución de neumático comercial,
 agrícola y de pasajero a dealers, talleres y flotas del suroeste de Florida y el corredor I-75.
 Arquitectura de casa con marcas respaldadas: la operación de servicio al usuario final
 (Xpress Tire Center) conserva su marca y firma `A TireNexus company`.
@@ -18,8 +18,8 @@ Arquitectura de casa con marcas respaldadas: la operación de servicio al usuari
 
 | Elemento | Texto oficial |
 |---|---|
-| Propósito | Que ninguna llanta faltante detenga a un negocio que depende de ruedas. |
-| Posicionamiento | El distribuidor mayorista de llantas del corredor I-75: inventario comercial profundo, entrega el mismo día en el suroeste de Florida y un portal donde el dealer ve stock y precio neto sin llamar. |
+| Propósito | Que ningun neumático faltante detenga a un negocio que depende de ruedas. |
+| Posicionamiento | El distribuidor mayorista de neumáticos del corredor I-75: inventario comercial profundo, entrega el mismo día en el suroeste de Florida y un portal donde el dealer ve stock y precio neto sin llamar. |
 | Tagline EN | Keep the fleet rolling. |
 | Tagline ES | Que la flota nunca pare. |
 | Descriptor | Wholesale Tire Distributor |
@@ -103,7 +103,7 @@ IA solo para fondos, patrones y diagramas — nunca instalaciones, personal, flo
 Concreto · corto · responsable · de oficio. Cifras y fechas, nunca "a la brevedad".
 Se dice: dealer, precio neto, fill rate, ventana de entrega, backorder, casco, índice de carga.
 No se dice: solución integral, sinergia, líderes del mercado, sujeto a disponibilidad sin fecha.
-Español de Florida (llanta, rin), no traducción de manual. Toda pieza sale bilingüe o no sale.
+Español de Florida: **neumático de camión** es el término oficial de marca —acordado con el cliente— y se usa en todo material escrito; en mostrador se acepta «llanta» como registro hablado. «Rin», no «llanta metálica». No se traduce de manual. Toda pieza sale bilingüe o no sale.
 
 Jerarquía fija de titulares de venta: **disponibilidad → tiempo de entrega → precio/términos → marca del fabricante**.
 
@@ -116,7 +116,7 @@ sitio y portal de dealer · correo transaccional y kit de redes · stand de feri
 
 Reglas duras: camión negro integral (nunca blanco con calcomanía); hi-vis en amarillo ANSI, el naranja
 de marca no sustituye color normado; ninguna marca de TireNexus sobre el flanco, la etiqueta DOT
-o la marca del fabricante de la llanta.
+o la marca del fabricante de el neumático.
 
 ## 9. Estrategia 360 — SEO · AEO · GEO · LLM · IA
 

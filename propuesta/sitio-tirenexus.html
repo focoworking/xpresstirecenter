@@ -278,7 +278,7 @@ const I18N = {
   f_search:"Ver stock y entrega",
   hint:"Stock real, actualizado cada 15 minutos. El precio neto aparece al entrar a tu cuenta.",
   popular:"Medidas más pedidas:",
-  st_stock:"Llantas en piso", st_routes:"Rutas diarias", st_fill:"Fill rate", st_cut:"Próximo corte",
+  st_stock:"Neumáticos en piso", st_routes:"Rutas diarias", st_fill:"Fill rate", st_cut:"Próximo corte",
   live:"En vivo",
   gate_t:"Abre cuenta y ve tu precio neto",
   gate_s:"5 campos · licencia y resale certificate · cuenta operando hoy",
@@ -536,7 +536,7 @@ function viewHome(){
 }
 function faqItems(){
   return S.lang==="es" ? [
-    {q:"¿Cuál es el pedido mínimo?", a:"Cuatro llantas por entrega en ruta propia. Menos de cuatro se recoge en bodega sin cargo, o se agrega a la siguiente entrega de la zona."},
+    {q:"¿Cuál es el pedido mínimo?", a:"Cuatro neumáticos por entrega en ruta propia. Menos de cuatro se recoge en bodega sin cargo, o se agrega a la siguiente entrega de la zona."},
     {q:"¿Entregan el mismo día?", a:"Sí en Lehigh Acres, Fort Myers, Gateway y Naples si el pedido entra antes del corte de la ruta. Immokalee, LaBelle y Clewiston se entregan a la mañana siguiente."},
     {q:"¿Qué necesito para abrir cuenta?", a:"EIN o licencia estatal y tu resale certificate. Cinco campos en línea. La cuenta queda operando el mismo día con línea provisional de US$ 5,000; la línea completa se aprueba en 24 horas."},
     {q:"¿Aceptan devoluciones?", a:"Sí, con número de RMA generado en el portal. Sin RMA no entra al muelle. La resolución de fábrica tarda hasta 10 días hábiles y el crédito provisional se aplica el mismo día."},
@@ -561,7 +561,7 @@ function viewStock(slug){
   const brands = Array.from(new Set(PROD.filter(function(p){return p.size===size;}).map(function(p){return p.brand;})));
   const inStock = PROD.filter(function(p){return p.size===size && stockOf(p)>0;}).reduce(function(a,p){return a+stockOf(p);},0);
   const answer = S.lang==="es"
-    ? "TireNexus tiene <b>"+inStock+" llantas "+size+"</b> en piso entre sus bodegas de Lehigh Acres y Fort Myers, de "+brands.length+" marcas. Con pedido antes del corte de las "+nextCut(z).label+", la entrega en "+(z?z.city:"la zona")+" es "+(z&&z.win!=="mañana siguiente"?"el mismo día":"a la mañana siguiente")+"."
+    ? "TireNexus tiene <b>"+inStock+" neumáticos "+size+"</b> en piso entre sus bodegas de Lehigh Acres y Fort Myers, de "+brands.length+" marcas. Con pedido antes del corte de las "+nextCut(z).label+", la entrega en "+(z?z.city:"la zona")+" es "+(z&&z.win!=="mañana siguiente"?"el mismo día":"a la mañana siguiente")+"."
     : "TireNexus has <b>"+inStock+" "+size+" tires</b> on the floor across its Lehigh Acres and Fort Myers warehouses, from "+brands.length+" brands. Ordered before the "+nextCut(z).label+" cutoff, delivery in "+(z?z.city:"the zone")+" is "+(z&&z.win!=="mañana siguiente"?"same day":"next morning")+".";
 
   return ''+
@@ -625,7 +625,7 @@ function viewZona(zip){
   const top = PROD.filter(function(p){return stockOf(p)>20;}).slice(0,6);
   return '<div class="wrap">'+
     '<div class="crumb"><a href="#/">'+(S.lang==="es"?"Inicio":"Home")+'</a> · <a href="#/entrega">'+t("nav_delivery")+'</a> · '+z.city+'</div>'+
-    '<div class="pagehead"><h1>'+(S.lang==="es"?"Entrega de llantas en ":"Tire delivery in ")+z.city+', FL '+z.zip+'</h1>'+
+    '<div class="pagehead"><h1>'+(S.lang==="es"?"Entrega de neumáticos en ":"Tire delivery in ")+z.city+', FL '+z.zip+'</h1>'+
       '<div class="answer">'+(S.lang==="es"
         ? "TireNexus entrega en "+z.city+" por la ruta <b>"+z.route+"</b> desde la bodega de "+WH[z.wh].name+", a "+z.miles+" millas. Cortes a las "+z.cuts.join(" y ")+". Ventana comprometida: <b>"+z.win+"</b>. Cumplimiento real en "+PERF.month+": <b>"+z.sla+"%</b>."
         : "TireNexus delivers to "+z.city+" on route <b>"+z.route+"</b> out of the "+WH[z.wh].name+" warehouse, "+z.miles+" miles away. Cutoffs at "+z.cuts.join(" and ")+". Committed window: <b>"+z.win+"</b>. Real compliance in "+PERF.month+": <b>"+z.sla+"%</b>.")+'</div>'+
@@ -757,11 +757,11 @@ function viewPrograma(){
 }
 function viewAprende(){
   const guides = S.lang==="es" ? [
-    {t:"Cómo leer el DOT de una llanta comercial", d:"Los cuatro dígitos finales dan semana y año. Con más de seis años de fabricación, el casco pierde valor de recauchutado aunque la banda se vea entera."},
-    {t:"Cuándo un casco ya no sirve", d:"Tres recauchutados, separación de cinturón, reparación en hombro o daño en talón: el casco sale. Una llanta barata montada sobre un casco muerto cuesta una grúa."},
+    {t:"Cómo leer el DOT de un neumático comercial", d:"Los cuatro dígitos finales dan semana y año. Con más de seis años de fabricación, el casco pierde valor de recauchutado aunque la banda se vea entera."},
+    {t:"Cuándo un casco ya no sirve", d:"Tres recauchutados, separación de cinturón, reparación en hombro o daño en talón: el casco sale. Una neumático barata montada sobre un casco muerto cuesta una grúa."},
     {t:"Índice de carga y velocidad, sin adivinar", d:"146/143L significa 6,615 lb en sencillo y 5,842 lb en dual, a 75 mph máximo. Bajar un índice para ahorrar cuarenta dólares es la forma más cara de ahorrar."},
     {t:"Dirección, tracción y arrastre: qué va en cada eje", d:"La banda de dirección no tracciona y la de tracción se come el eje delantero. Montar la equivocada dobla el costo por milla."},
-    {t:"Cómo bajar el costo por milla de una flota", d:"Presión semanal, alineación trimestral, rotación por desgaste irregular y una sola marca por eje. Sin eso, ninguna llanta rinde lo que promete la ficha."}
+    {t:"Cómo bajar el costo por milla de una flota", d:"Presión semanal, alineación trimestral, rotación por desgaste irregular y una sola marca por eje. Sin eso, ningun neumático rinde lo que promete la ficha."}
   ] : [
     {t:"How to read the DOT code on a commercial tire", d:"The last four digits give week and year. Past six years from manufacture, the casing loses retread value even if the tread looks fine."},
     {t:"When a casing is done", d:"Three retreads, belt separation, shoulder repair or bead damage: the casing is out. A cheap tire on a dead casing costs a tow."},
