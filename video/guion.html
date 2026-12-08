@@ -1,0 +1,385 @@
+<title>Guion Corporativo TireNexus</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:ital,wght@0,600;0,800;1,900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --orange:#E8431A; --orange-700:#B8320F; --carbon:#0A0A0A;
+  --bg:#F1EEEA; --surface:#FFFFFF; --surface-2:#E7E3DD;
+  --ink:#141311; --ink-2:#57534E; --ink-3:#8A857E; --line:#D7D3CD;
+  --ok:#1F7A45;
+  --display:"Saira","Archivo",Impact,Arial,sans-serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --shadow:0 6px 16px rgba(10,10,10,.10),0 20px 44px rgba(10,10,10,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E0D0C; --surface:#181614; --surface-2:#221F1C;
+  --ink:#F3F0EC; --ink-2:#B8B2AA; --ink-3:#8A857E; --line:#332F2B;
+  --orange:#FF5427; --orange-700:#FF7A50; --ok:#3FA86B;
+  --shadow:0 6px 16px rgba(0,0,0,.5),0 20px 44px rgba(0,0,0,.4);
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0D0C; --surface:#181614; --surface-2:#221F1C;
+  --ink:#F3F0EC; --ink-2:#B8B2AA; --ink-3:#8A857E; --line:#332F2B;
+  --orange:#FF5427; --orange-700:#FF7A50; --ok:#3FA86B;
+  --shadow:0 6px 16px rgba(0,0,0,.5),0 20px 44px rgba(0,0,0,.4);
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;text-wrap:balance;line-height:1.08}
+p{margin:0}
+a{color:var(--orange-700)}
+img,video{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+.wrap{width:min(100% - 2.2rem,1140px);margin-inline:auto}
+.mono{font-family:var(--mono)}
+.wm{font-family:var(--display);font-weight:900;font-style:italic;letter-spacing:-.03em}
+.eyebrow{font-family:var(--mono);font-size:.67rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3)}
+
+.cover{background:var(--carbon);color:#fff;padding:clamp(34px,6vw,76px) 0 clamp(36px,5vw,64px);position:relative;overflow:hidden}
+.cover::before{content:"";position:absolute;inset:-30% -40% auto 66%;height:220%;background:linear-gradient(180deg,rgba(232,67,26,.22),rgba(232,67,26,0));transform:skewX(-11deg)}
+.cover .wrap{position:relative;z-index:2}
+.cover .lg{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(19px,3vw,27px);letter-spacing:-.03em}
+.cover .lg .o{color:var(--orange)}
+.cover h1{font-family:var(--display);font-weight:900;font-style:italic;font-size:clamp(2rem,6vw,3.9rem);letter-spacing:-.035em;margin:24px 0 0;max-width:17ch}
+.cover h1 em{color:var(--orange);font-style:italic}
+.cover .sub{margin-top:18px;max-width:58ch;color:#D8D3CC}
+.cover .strip{display:flex;flex-wrap:wrap;margin-top:30px;border:1px solid #2b2724;border-radius:10px;overflow:hidden}
+.cover .strip div{flex:1 1 150px;padding:12px 16px;border-right:1px solid #2b2724;background:#141311}
+.cover .strip div:last-child{border-right:0}
+.cover .strip b{display:block;font-family:var(--display);font-style:italic;font-weight:900;font-size:1.2rem}
+.cover .strip span{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#8A857E}
+
+section{padding:52px 0 6px}
+.sh{display:flex;gap:15px;align-items:baseline;border-top:2px solid var(--ink);padding-top:13px;margin-bottom:22px}
+.sh .n{font-family:var(--mono);font-size:.76rem;color:var(--orange-700);padding-top:.45em}
+.sh h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,3.2vw,2.3rem);letter-spacing:-.022em}
+.lede{color:var(--ink-2);max-width:66ch;margin-top:7px}
+.prose{max-width:70ch;color:var(--ink-2)}.prose p+p{margin-top:.9em}.prose strong{color:var(--ink)}
+h3.sub{font-family:var(--display);font-weight:800;font-size:1.05rem;text-transform:uppercase;margin:30px 0 11px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:17px}
+.card h4{font-size:1rem;margin-bottom:5px}
+.card p{font-size:.89rem;color:var(--ink-2)}
+.scroll{overflow-x:auto;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.87rem;background:var(--surface)}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600;white-space:nowrap}
+td{color:var(--ink-2)}td b,td strong{color:var(--ink)}
+td.num,.tabnum{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+.rl{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.rl li{padding-left:21px;position:relative;color:var(--ink-2);font-size:.92rem}
+.rl li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:2px;background:var(--orange)}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;padding:13px 16px;font-size:.92rem;margin-top:14px}
+
+/* guion a dos columnas */
+.script{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.srow{display:grid;grid-template-columns:86px 1fr 1fr;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.srow>div{padding:13px 14px}
+.srow .tc{font-family:var(--mono);font-size:.74rem;color:var(--orange-700);border-right:1px solid var(--line)}
+.srow .img{border-right:1px solid var(--line);font-size:.88rem;color:var(--ink-2)}
+.srow .img b{display:block;color:var(--ink);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.srow .aud{font-size:.92rem}
+.srow .aud .vo{color:var(--ink)}
+.srow .aud .sfx{display:block;margin-top:6px;font-family:var(--mono);font-size:.72rem;color:var(--ink-3)}
+.srow.head{background:var(--surface-2)}
+.srow.head>div{font-family:var(--mono);font-size:.63rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:9px 14px}
+
+/* storyboard */
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.panel img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#0A0A0A}
+.panel .meta{padding:11px 13px;border-top:1px solid var(--line)}
+.panel .meta b{display:block;font-size:.9rem}
+.panel .meta span{font-family:var(--mono);font-size:.7rem;color:var(--ink-3);letter-spacing:.06em}
+.panel .meta p{font-size:.84rem;color:var(--ink-2);margin-top:5px}
+.vidbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0A0A0A;box-shadow:var(--shadow)}
+.vidbox video{width:100%;aspect-ratio:16/9;background:#0A0A0A}
+.vidcap{padding:11px 14px;background:var(--surface);border-top:1px solid var(--line);font-size:.84rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot{border-top:2px solid var(--ink);margin-top:44px;padding:26px 0 70px;color:var(--ink-2);font-size:.86rem}
+@media(max-width:700px){.srow{grid-template-columns:62px 1fr}.srow .aud{grid-column:1/-1;border-top:1px dashed var(--line)}}
+</style>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="lg">TIRE<span class="o">NEXUS</span></div>
+    <h1>Video corporativo.<br><em>Guion, storyboard</em><br>y plan de rodaje.</h1>
+    <p class="sub">Pieza institucional para distribuidor regional de llantas de camión. Un día de rodaje, un máster de 90 segundos y seis cortes que trabajan todo el año en web, portal, pauta, feria y ventas.</p>
+    <div class="strip">
+      <div><b>90 s</b><span>Máster institucional</span></div>
+      <div><b>6</b><span>Cortes derivados</span></div>
+      <div><b>1 día</b><span>Rodaje</span></div>
+      <div><b>EN · ES</b><span>Dos idiomas, un rodaje</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <div class="sh"><div class="n">01</div><div><h2>Concepto</h2><p class="lede">El género ya tiene reglas. Lo que decide si el video sirve o no es dónde pones la prueba.</p></div></div>
+  <div class="prose">
+    <p>El video corporativo de distribuidor tiene una estructura probada: apertura de escala, problema del cliente, quiénes somos, capacidades, gente, números y cierre con llamado. Casi todos la cumplen y casi todos se olvidan, porque usan el metraje para decir <em>lo que son</em> en vez de <em>lo que resuelven</em>.</p>
+    <p><strong>La decisión de este guion:</strong> el protagonista no es la bodega, es el taller que tiene al cliente enfrente y no tiene la medida. La bodega, la flota y el sistema aparecen como <em>respuesta</em> a esa escena, no como lucimiento. Y cada afirmación va acompañada de un número que el cliente ya publica en su sitio: fill rate, ventana cumplida, stock en piso. Nada de adjetivos sin respaldo.</p>
+    <p><strong>El arco en una línea:</strong> un camión parado cuesta dinero por hora → nosotros existimos para que eso no pase → así lo hacemos (inventario, rutas, sistema, gente) → esto es lo que cumplimos, medido → abre tu cuenta.</p>
+  </div>
+  <div class="notice"><strong>Nota de método.</strong> No pude abrir el video de referencia que enviaste: el entorno bloqueó el acceso a YouTube y la segunda vía también quedó bloqueada por permisos. Este guion está construido sobre las convenciones del género y sobre la marca y el sistema que ya definimos, no sobre ese video en particular. Cuando me lo pases por otra vía —un MP4, una descarga, o describiéndome tono y duración— ajusto ritmo, duración y tratamiento para que se parezca a lo que te gustó.</div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">02</div><div><h2>Un rodaje, siete piezas</h2><p class="lede">El error caro es rodar para un solo video. Con la misma jornada salen todos los formatos del año.</p></div></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Pieza</th><th>Duración</th><th>Formato</th><th>Dónde vive</th><th>Objetivo</th></tr></thead>
+    <tbody>
+      <tr><td><b>Máster institucional</b></td><td class="num">90 s</td><td class="num">16:9</td><td>Home, YouTube, feria, presentación de ventas</td><td>Credibilidad de empresa</td></tr>
+      <tr><td><b>Corte comercial</b></td><td class="num">60 s</td><td class="num">16:9</td><td>Pauta en YouTube y LinkedIn</td><td>Altas de cuenta</td></tr>
+      <tr><td><b>Corte de producto</b></td><td class="num">30 s</td><td class="num">16:9 · 1:1</td><td>Pauta, email, portal</td><td>Explicar el mostrador digital</td></tr>
+      <tr><td><b>Gancho vertical</b></td><td class="num">15 s ×3</td><td class="num">9:16</td><td>Reels, TikTok, Shorts</td><td>Tráfico a la página de medida</td></tr>
+      <tr><td><b>Testimonial de dealer</b></td><td class="num">45 s</td><td class="num">16:9 · 9:16</td><td>Redes, página de programa</td><td>Prueba social</td></tr>
+      <tr><td><b>Loop de feria</b></td><td class="num">20 s</td><td class="num">16:9 mudo</td><td>Pantalla de stand, recepción</td><td>Ambiente de marca</td></tr>
+      <tr><td><b>Banco de B-roll</b></td><td class="num">—</td><td class="num">4K</td><td>Todo el año</td><td>Contenido sin volver a rodar</td></tr>
+    </tbody>
+  </table></div>
+  <p class="eyebrow" style="margin-top:12px">Todo se rueda en 4K para poder reencuadrar a vertical sin volver a filmar. Esa sola decisión ahorra media jornada por trimestre.</p>
+</section>
+
+<section>
+  <div class="sh"><div class="n">03</div><div><h2>Guion máster · 90 segundos</h2><p class="lede">Dos columnas, como se rueda y como se locuta. La locución en inglés va abajo, calzada a los mismos tiempos.</p></div></div>
+  <div class="script">
+    <div class="srow head"><div>TC</div><div>Imagen</div><div>Audio</div></div>
+
+    <div class="srow"><div class="tc">00:00<br>00:06</div>
+      <div class="img"><b>Apertura · muelle</b>Negro. Una chispa naranja cruza el cuadro. Corte a muelle de carga en contraluz, vapor en el aire, el portón subiendo. Gran angular, dolly lateral lento.</div>
+      <div class="aud"><span class="vo">«Cinco cuarenta de la mañana.»</span><span class="sfx">SFX: portón metálico, motor diésel lejano, pájaros. Música: entra un pulso grave, solo.</span></div></div>
+
+    <div class="srow"><div class="tc">00:06<br>00:14</div>
+      <div class="img"><b>I-75 · amanecer</b>Lateral de tractocamión en movimiento, luz rasante. Plano cerrado de rodada girando. Dron bajo sobre el corredor si hay permiso.</div>
+      <div class="aud"><span class="vo">«A esta hora, en el suroeste de Florida, ya hay cientos de camiones rodando por la I‑75. Y alguno va a quedarse en el acotamiento hoy.»</span><span class="sfx">SFX: aire, paso de camión. Música: suma un pad.</span></div></div>
+
+    <div class="srow"><div class="tc">00:14<br>00:22</div>
+      <div class="img"><b>Taller del cliente</b>Mecánico al teléfono, una mano buscando en el celular, el cliente esperando de pie. Plano medio nervioso, cámara en mano.</div>
+      <div class="aud"><span class="vo">«Cuando pasa, el taller que lo atiende tiene quince minutos para encontrar la medida. Si no la tiene, pierde la venta y a veces pierde al cliente.»</span><span class="sfx">SFX: tono de llamada, ruido de taller.</span></div></div>
+
+    <div class="srow"><div class="tc">00:22<br>00:30</div>
+      <div class="img"><b>Gráfico · costo</b>Fondo carbón, corte diagonal naranja a −11°. Cifra <span class="mono">$760</span> entrando con el barrido de marca.</div>
+      <div class="aud"><span class="vo">«Cada hora detenido le cuesta a esa flota alrededor de setecientos sesenta dólares.»</span><span class="sfx">Música: golpe seco al aparecer la cifra. Silencio de medio segundo después.</span></div></div>
+
+    <div class="srow"><div class="tc">00:30<br>00:42</div>
+      <div class="img"><b>Bodega · escala</b>Logotipo sobre negro, un beat. Corte a travelling frontal por el pasillo de racks. Montacargas cruzando, escáner leyendo, palets bajando.</div>
+      <div class="aud"><span class="vo">«Para eso existe TireNexus. Veinte mil cuatrocientas llantas en piso, dos bodegas y ocho zonas con ventana de entrega comprometida.»</span><span class="sfx">Música: entra el tema completo, tempo medio.</span></div></div>
+
+    <div class="srow"><div class="tc">00:42<br>00:54</div>
+      <div class="img"><b>El mostrador digital</b>Pantalla con la tabla de stock por bodega. Corte a las manos del dealer con el celular en su propio taller, viendo lo mismo.</div>
+      <div class="aud"><span class="vo">«Y un mostrador que no cierra: el taller ve el stock real, su precio neto y la hora de corte sin levantar el teléfono.»</span><span class="sfx">SFX: dos toques de interfaz, discretos.</span></div></div>
+
+    <div class="srow"><div class="tc">00:54<br>01:04</div>
+      <div class="img"><b>Ruta</b>Sprinter rotulada saliendo del portón en contraluz. Plano desde dentro de la cabina. Mapa animado del corredor con las zonas encendiéndose.</div>
+      <div class="aud"><span class="vo">«Dos salidas al día en Lee y Collier. Lo que entra antes del corte, sale ese mismo día.»</span><span class="sfx">SFX: puerta corrediza, arranque.</span></div></div>
+
+    <div class="srow"><div class="tc">01:04<br>01:14</div>
+      <div class="img"><b>Gente</b>Ejecutiva de cuenta en el mostrador, 85 mm, luz de ventana. Chofer entregando y el dealer firmando. Nadie actúa: son ellos.</div>
+      <div class="aud"><span class="vo">«Del otro lado del teléfono siempre hay alguien con nombre. En inglés o en español.»</span><span class="sfx">Ambiente real por debajo: una frase suelta en español, sin subtitular.</span></div></div>
+
+    <div class="srow"><div class="tc">01:14<br>01:24</div>
+      <div class="img"><b>Gráfico · desempeño</b>Fondo claro. Tres cifras entrando en secuencia con el barrido diagonal.</div>
+      <div class="aud"><span class="vo">«Noventa y seis punto cuatro por ciento de fill rate. Noventa y cinco punto dos de ventana cumplida. Lo publicamos cada mes, salga como salga.»</span><span class="sfx">Música: sube medio tono.</span></div></div>
+
+    <div class="srow"><div class="tc">01:24<br>01:30</div>
+      <div class="img"><b>Cierre</b>Frase en tipografía de marca, luego placa final: logotipo, descriptor, web y teléfono. La chispa cierra el cuadro.</div>
+      <div class="aud"><span class="vo">«No vendemos llantas. Vendemos horas de operación. TireNexus. Abre tu cuenta de dealer en dos minutos.»</span><span class="sfx">Música: resuelve y corta en seco con la placa.</span></div></div>
+  </div>
+
+  <h3 class="sub">Locución en inglés · mismos tiempos</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>TC</th><th>Voice-over</th></tr></thead>
+    <tbody>
+      <tr><td class="num">00:00</td><td>“Five forty in the morning.”</td></tr>
+      <tr><td class="num">00:06</td><td>“By now there are hundreds of trucks running the I‑75 corridor. One of them is going to end up on the shoulder today.”</td></tr>
+      <tr><td class="num">00:14</td><td>“When that happens, the shop taking the call has fifteen minutes to find the size. Miss it and you lose the sale — sometimes the customer.”</td></tr>
+      <tr><td class="num">00:22</td><td>“Every hour that truck sits costs the fleet around seven hundred and sixty dollars.”</td></tr>
+      <tr><td class="num">00:30</td><td>“That is why TireNexus exists. Twenty thousand four hundred tires on the floor, two warehouses, eight zones with a committed delivery window.”</td></tr>
+      <tr><td class="num">00:42</td><td>“And a counter that never closes: real stock, your net price and the route cutoff, without picking up the phone.”</td></tr>
+      <tr><td class="num">00:54</td><td>“Two runs a day in Lee and Collier. What lands before the cutoff ships the same day.”</td></tr>
+      <tr><td class="num">01:04</td><td>“There is always a person on the other end, with a name. In English or in Spanish.”</td></tr>
+      <tr><td class="num">01:14</td><td>“Ninety‑six point four percent fill rate. Ninety‑five point two percent window compliance. Published every month, good or bad.”</td></tr>
+      <tr><td class="num">01:24</td><td>“We don't sell tires. We sell hours of uptime. TireNexus. Open your dealer account in two minutes.”</td></tr>
+    </tbody>
+  </table></div>
+  <p class="eyebrow" style="margin-top:12px">VERIFY — las tres cifras (20,400 · 96.4% · 95.2%) salen del sistema y deben confirmarse el día del rodaje. Si una no se sostiene, se cambia la línea, no el número.</p>
+</section>
+
+<section>
+  <div class="sh"><div class="n">04</div><div><h2>Animática</h2><p class="lede">El guion, montado y con tiempos reales. Los cuadros oscuros marcados <span class="mono">PLANO</span> son los que se filman; los demás son el paquete gráfico ya terminado.</p></div></div>
+  <div class="vidbox">
+    <video controls preload="metadata" poster="frames/f03.jpg" playsinline>
+      <source src="tirenexus-animatic-web.mp4" type="video/mp4">
+    </video>
+    <div class="vidcap"><b>Animática 49 s · 1080p · sin audio</b><span class="mono">Sirve para aprobar ritmo y estructura antes de rodar</span></div>
+  </div>
+  <p class="prose" style="margin-top:14px">Esta animática existe para que el cliente apruebe <strong>ritmo, orden y mensaje</strong> antes de que haya una cámara en la bodega. Es la pieza que evita la discusión cara: la que ocurre en edición, con el equipo ya pagado. Los planos reales sustituyen las placas oscuras uno a uno, sin tocar el montaje.</p>
+</section>
+
+<section>
+  <div class="sh"><div class="n">05</div><div><h2>Storyboard</h2><p class="lede">Catorce cuadros. Lo que se ve, con qué lente y qué prueba cada uno.</p></div></div>
+  <div class="board">
+    <div class="panel"><img src="frames/f01.jpg" alt="Apertura con la chispa de marca sobre negro"><div class="meta"><b>01 · Apertura</b><span>Gráfico · 2.5 s</span><p>Negro, la chispa cruza. Arranque de marca sin logotipo todavía.</p></div></div>
+    <div class="panel"><img src="frames/f02.jpg" alt="Placa de plano: muelle de carga al amanecer"><div class="meta"><b>02 · Muelle 05:40</b><span>Gran angular · dolly lateral · 4 s</span><p>Contraluz y vapor. Establece hora y escala sin decir una palabra de marca.</p></div></div>
+    <div class="panel"><img src="frames/f03.jpg" alt="Gráfico: 760 dólares por hora"><div class="meta"><b>03 · El costo</b><span>Gráfico · 4 s</span><p>La cifra que convierte una llanta en un problema de dinero.</p></div></div>
+    <div class="panel"><img src="frames/f04.jpg" alt="Placa de plano: pasillo de racks en travelling"><div class="meta"><b>04 · Racks</b><span>35 mm · travelling frontal · 3.2 s</span><p>Profundidad infinita. La prueba visual del inventario.</p></div></div>
+    <div class="panel"><img src="frames/f05.jpg" alt="Gráfico: 20,400 llantas, 2 bodegas, 8 zonas"><div class="meta"><b>05 · Inventario</b><span>Gráfico · 4.2 s</span><p>Tres cifras del sistema, no del folleto.</p></div></div>
+    <div class="panel"><img src="frames/f06.jpg" alt="Placa de plano: manos con guante y escáner"><div class="meta"><b>06 · Manos</b><span>Macro 50 mm · 4 s</span><p>El oficio, sin rostro. Conecta el piso con el dato.</p></div></div>
+    <div class="panel"><img src="frames/f07.jpg" alt="Gráfico del mostrador digital con stock por bodega"><div class="meta"><b>07 · Mostrador</b><span>Gráfico · 4.6 s</span><p>La interfaz real. Es el diferencial del negocio, no un adorno.</p></div></div>
+    <div class="panel"><img src="frames/f08.jpg" alt="Placa de plano: sprinter saliendo a contraluz"><div class="meta"><b>08 · Salida de ruta</b><span>Plano fijo largo · 3.2 s</span><p>El portón abriendo. Movimiento hacia afuera: la promesa se pone en marcha.</p></div></div>
+    <div class="panel"><img src="frames/f09.jpg" alt="Gráfico de cobertura con zonas y ventanas"><div class="meta"><b>09 · Cobertura</b><span>Gráfico · 4.6 s</span><p>Las zonas con su ventana. Lo que ningún competidor publica.</p></div></div>
+    <div class="panel"><img src="frames/f10.jpg" alt="Placa de plano: ejecutiva de cuenta en el mostrador"><div class="meta"><b>10 · Gente</b><span>85 mm · luz de ventana · 4 s</span><p>Contacto visual. La única parte del video donde alguien mira a cámara.</p></div></div>
+    <div class="panel"><img src="frames/f11.jpg" alt="Gráfico de desempeño publicado"><div class="meta"><b>11 · Desempeño</b><span>Gráfico · 4.4 s</span><p>Fondo claro para romper el bloque oscuro y marcar el giro a la prueba.</p></div></div>
+    <div class="panel"><img src="frames/f12.jpg" alt="Placa de plano: dealer recibiendo el pedido"><div class="meta"><b>12 · Entrega</b><span>Plano medio · 3.2 s</span><p>El cliente es el protagonista del cierre, no el proveedor.</p></div></div>
+    <div class="panel"><img src="frames/f13.jpg" alt="Gráfico con la frase: no vendemos llantas, vendemos horas de operación"><div class="meta"><b>13 · La frase</b><span>Gráfico · 4.4 s</span><p>El posicionamiento, dicho una sola vez y al final.</p></div></div>
+    <div class="panel"><img src="frames/f14.jpg" alt="Placa final con logotipo, web y teléfono"><div class="meta"><b>14 · Placa final</b><span>Gráfico · 5 s</span><p>Logotipo, descriptor, web, teléfono y el llamado a abrir cuenta.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">06</div><div><h2>Plan de rodaje · un día</h2><p class="lede">Una jornada, dos locaciones propias y una visita a un dealer. Sin extras, sin set, sin grúa.</p></div></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Hora</th><th>Bloque</th><th>Qué se filma</th><th>Quién hace falta</th></tr></thead>
+    <tbody>
+      <tr><td class="num">05:00</td><td><b>Llamado y prelight</b></td><td>Montaje en muelle. Se limpia el encuadre: palets alineados, piso barrido, unidades rotuladas al frente.</td><td>Equipo + jefe de bodega</td></tr>
+      <tr><td class="num">05:30</td><td><b>Amanecer · exteriores</b></td><td>Muelle en contraluz, portón, carga de la sprinter, salida de ruta. La hora dorada dura 40 minutos: es lo primero y no se repite.</td><td>Chofer y dos de almacén</td></tr>
+      <tr><td class="num">07:00</td><td><b>I‑75 · rodantes</b></td><td>Lateral de camión, rodada girando, corredor. Cámara desde vehículo de apoyo. Dron solo con permiso y fuera del espacio restringido.</td><td>Camarógrafo + conductor</td></tr>
+      <tr><td class="num">09:00</td><td><b>Bodega · interiores</b></td><td>Travelling de racks, montacargas, escáner, palets, detalle de medidas y DOT. Todo el B‑roll del año sale aquí.</td><td>Operación normal, sin pausar</td></tr>
+      <tr><td class="num">12:00</td><td><b>Gente</b></td><td>Ejecutiva de cuenta, mostrador, llamada real, manos en el teclado. Retratos a 85 mm con luz de ventana.</td><td>2 o 3 personas del equipo</td></tr>
+      <tr><td class="num">14:00</td><td><b>Dealer</b></td><td>Entrega en el taller del cliente, firma, montaje de la llanta. Testimonial de 45 s con el dueño del taller.</td><td>Un dealer con buena relación</td></tr>
+      <tr><td class="num">16:00</td><td><b>Pantallas y producto</b></td><td>Capturas del portal en pantalla real, celular en el taller, detalle de etiqueta y hang tag.</td><td>Un laptop y un celular limpios</td></tr>
+      <tr><td class="num">17:30</td><td><b>Respaldo y wrap</b></td><td>Doble copia del material antes de salir de la bodega. Nada se queda en una sola tarjeta.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card"><h4>Equipo mínimo</h4><p>Cámara 4K con registro log, tres ópticas (16‑35, 50 macro, 85), estabilizador, dos paneles LED con batería, trípode, lavalier y micrófono de cañón, dos tarjetas por cámara y disco de respaldo.</p></div>
+    <div class="card"><h4>Crew</h4><p>Director‑camarógrafo, asistente de cámara y luz, sonidista solo en el bloque de gente y testimonial, y una persona de producción del lado del cliente que abra puertas y mueva unidades.</p></div>
+    <div class="card"><h4>Permisos y seguridad</h4><p>Chaleco y gafas para todo el crew en piso. Montacargas con operador avisado. Cesión de imagen firmada de cada persona que aparezca. Permiso del dealer por escrito antes de entrar a su taller.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">07</div><div><h2>Dirección de arte y sonido</h2><p class="lede">Las reglas que hacen que el video se vea de esta marca y no de cualquier distribuidor.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h4>Imagen</h4><ul class="rl" style="margin-top:8px">
+      <li>Luz real. Amanecer y última hora para exteriores; para interiores, lo que ya hay más un panel de relleno. Nada de set iluminado como estudio.</li>
+      <li>Gradación neutra con sesgo cálido, contraste medio‑alto y negros abiertos: la llanta debe leerse como caucho, no como silueta.</li>
+      <li>El naranja entra por objeto real —chaleco, cinta de palet, rotulación de la unidad— nunca por filtro.</li>
+      <li>Cámara estable y lenta. Un solo movimiento por plano. Nada de zooms digitales ni cortes al ritmo de la música.</li>
+      <li>No se filma: desorden, piso sucio, unidades sin rotular, personal sin equipo de protección.</li>
+    </ul></div>
+    <div class="card"><h4>Gráficos</h4><ul class="rl" style="margin-top:8px">
+      <li>Toda diagonal a <span class="mono">−11°</span>, el ángulo de la itálica del logotipo. Un ángulo distinto rompe el sistema.</li>
+      <li>Entradas de 240 ms, salidas de 160 ms. El único gesto es el barrido diagonal.</li>
+      <li>Las cifras entran con números tabulares y se detienen; no hay contadores girando.</li>
+      <li>El logotipo aparece dos veces: un beat a los 30 segundos y la placa final. Nunca como mosca permanente.</li>
+      <li>Subtítulos quemados en las versiones de redes, en la tipografía de marca, nunca los automáticos de la plataforma.</li>
+    </ul></div>
+    <div class="card"><h4>Sonido</h4><ul class="rl" style="margin-top:8px">
+      <li>Ambiente real por debajo de todo: diésel lejano, portón, aire comprimido. Es lo que da verdad al metraje.</li>
+      <li>Música instrumental con licencia comercial, tempo medio, percusión seca, sin épica de corporativo genérico. Presupuestar la licencia; no usar música de biblioteca gratuita sin verificar derechos.</li>
+      <li>Un silencio de medio segundo después de la cifra de costo. El silencio es el recurso más barato y el que más se recuerda.</li>
+      <li>Locución masculina o femenina adulta, tono de mostrador, sin énfasis de locutor de radio. Se graba en español y en inglés el mismo día.</li>
+    </ul></div>
+    <div class="card"><h4>Talento</h4><ul class="rl" style="margin-top:8px">
+      <li>Salen empleados reales y un dealer real. Cero actores: este público detecta un montaje en dos segundos.</li>
+      <li>Nadie recita. Se graba conversación y se edita; las frases del guion las lleva la locución.</li>
+      <li>El dealer aparece con su propia marca visible: el cliente es el protagonista del cierre.</li>
+      <li>Cesión de imagen firmada y archivada en el DAM junto al material, con fecha de caducidad de uso.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">08</div><div><h2>Post y entregables</h2><p class="lede">Lo que se entrega, en qué formato y con qué debe venir cada archivo para que sirva de verdad.</p></div></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Destino</th><th>Formato</th><th>Especificación</th><th>Debe incluir</th></tr></thead>
+    <tbody>
+      <tr><td><b>Sitio y portal</b></td><td class="num">MP4 H.264</td><td class="num">1920×1080 · 25 fps · 8–10 Mbps · faststart</td><td>Póster en JPG, versión muda con subtítulos quemados para autoplay</td></tr>
+      <tr><td><b>YouTube</b></td><td class="num">MP4 H.264</td><td class="num">3840×2160 si se rodó en 4K · audio AAC 320 kbps</td><td>Miniatura 1280×720, capítulos, transcripción y archivo <span class="mono">.srt</span> en EN y ES</td></tr>
+      <tr><td><b>LinkedIn / Meta</b></td><td class="num">MP4</td><td class="num">1080×1080 y 1080×1350 · menos de 60 s</td><td>Subtítulos quemados; el 85% lo ve sin sonido</td></tr>
+      <tr><td><b>Reels / TikTok / Shorts</b></td><td class="num">MP4</td><td class="num">1080×1920 · 15 a 30 s</td><td>Gancho en los primeros 2 segundos, texto fuera de la zona de interfaz</td></tr>
+      <tr><td><b>Feria y recepción</b></td><td class="num">MP4 mudo en loop</td><td class="num">1920×1080 · sin audio · 20 s</td><td>Legible a 3 metros, sin texto menor a 40 px</td></tr>
+      <tr><td><b>Ventas</b></td><td class="num">MP4 ligero</td><td class="num">720p bajo 25 MB</td><td>Para mandar por WhatsApp y correo sin comprimirse</td></tr>
+      <tr><td><b>Archivo maestro</b></td><td class="num">ProRes 422 o DNxHR</td><td class="num">Sin compresión de entrega</td><td>Proyecto de edición, B‑roll completo, locuciones limpias, música con su licencia</td></tr>
+    </tbody>
+  </table></div>
+  <div class="notice"><strong>Cláusula que conviene firmar:</strong> el material en bruto, el proyecto de edición y las licencias de música quedan en poder del cliente. Un video corporativo que no se puede re‑editar en un año es un activo que caduca solo.</div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">09</div><div><h2>Distribución 360</h2><p class="lede">Un video que solo vive en la home es un gasto. Estos son los cinco frentes donde el mismo rodaje trabaja.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><h4>SEO de video</h4><ul class="rl" style="margin-top:8px">
+      <li>Título con la consulta real, no con el nombre de la empresa: <span class="mono">“Distribuidor mayorista de llantas de camión · suroeste de Florida”</span>.</li>
+      <li>Descripción de 400 a 600 palabras con las zonas, las marcas y los enlaces a las páginas de medida.</li>
+      <li>Capítulos marcados en la descripción: cada uno es una oportunidad de aparecer como fragmento.</li>
+      <li>Transcripción completa publicada en la página junto al video. Es texto indexable que el video por sí mismo no aporta.</li>
+      <li><span class="mono">VideoObject</span> en JSON‑LD con <span class="mono">name</span>, <span class="mono">description</span>, <span class="mono">thumbnailUrl</span>, <span class="mono">uploadDate</span>, <span class="mono">duration</span> y <span class="mono">contentUrl</span>.</li>
+    </ul></div>
+    <div class="card"><h4>AEO y GEO</h4><ul class="rl" style="margin-top:8px">
+      <li>La transcripción abre con la frase definitoria de la empresa: es la que un asistente de IA cita textual.</li>
+      <li>Los cortes temáticos se publican como respuesta a una pregunta concreta (“¿entregan el mismo día en Naples?”), cada uno en su página de zona.</li>
+      <li>El video se incrusta en las páginas de medida y de zona que ya existen, no solo en la home: así refuerza páginas que ya compiten.</li>
+      <li>Miniatura y título consistentes con el nombre legal y la descripción de la entidad en LinkedIn, Wikidata y Google Business.</li>
+    </ul></div>
+    <div class="card"><h4>Pauta</h4><ul class="rl" style="margin-top:8px">
+      <li>El corte de 60 s en YouTube y LinkedIn, segmentado por cargo (dueño de taller, gerente de refacciones) y por código postal de las zonas con ruta.</li>
+      <li>Los verticales de 15 s como alcance barato; el 30 s como remarketing hacia quien visitó una página de medida.</li>
+      <li>La métrica no es vista ni alcance: es <strong>alta de cuenta iniciada</strong>. Si no se puede medir hasta ahí, no se pauta.</li>
+    </ul></div>
+    <div class="card"><h4>Ventas, feria y correo</h4><ul class="rl" style="margin-top:8px">
+      <li>El corte de 90 s abre la presentación de cuenta nueva y vive en la firma de correo del equipo comercial.</li>
+      <li>El loop mudo corre en el stand y en la recepción de la bodega.</li>
+      <li>El testimonial del dealer se manda en el correo de bienvenida de cada cuenta nueva: baja la fricción del primer pedido.</li>
+      <li>El banco de B‑roll alimenta el contenido semanal del año sin volver a contratar rodaje.</li>
+    </ul></div>
+  </div>
+  <h3 class="sub">Uso de IA en esta producción</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Sí</h4><p>Transcripción y subtitulado automáticos con revisión humana, traducción EN⇄ES del guion y de los subtítulos, cortes verticales asistidos a partir del máster, limpieza de ruido de ambiente y búsqueda de material en el banco por descripción.</p></div>
+    <div class="card"><h4>No</h4><p>Nada generado que el cliente pueda leer como un hecho: instalaciones, personal, flota, producto o cifras. Ni voz sintética suplantando a una persona real de la empresa, ni testimonios fabricados. Todo activo asistido por IA se marca en el archivo con quién lo aprobó.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><div class="n">10</div><div><h2>Cronograma</h2><p class="lede">Tres semanas de la aprobación del guion a la entrega del paquete completo.</p></div></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Etapa</th><th>Duración</th><th>Qué pasa</th><th>Qué aprueba el cliente</th></tr></thead>
+    <tbody>
+      <tr><td><b>Preproducción</b></td><td class="num">5 días</td><td>Guion cerrado, animática aprobada, scouting de la bodega, selección del dealer, casting interno, permisos y cesiones.</td><td>Guion y animática</td></tr>
+      <tr><td><b>Rodaje</b></td><td class="num">1 día</td><td>La jornada del bloque 06, de 05:00 a 17:30.</td><td>Nada: se rueda lo aprobado</td></tr>
+      <tr><td><b>Montaje</b></td><td class="num">4 días</td><td>Armado del máster sobre la animática, selección de tomas, primer corte.</td><td>Primer corte (una ronda de ajustes)</td></tr>
+      <tr><td><b>Gráficos y sonido</b></td><td class="num">3 días</td><td>Paquete gráfico, locución en dos idiomas, música, mezcla y gradación.</td><td>Corte final</td></tr>
+      <tr><td><b>Versiones y entrega</b></td><td class="num">3 días</td><td>Los seis cortes, subtítulos, miniaturas, transcripciones y archivo maestro.</td><td>Recepción del paquete</td></tr>
+    </tbody>
+  </table></div>
+  <p class="eyebrow" style="margin-top:12px">La línea de honorarios y el costo de producción (crew, equipo, licencia de música, locución) van en la carta comercial. Este documento define el alcance.</p>
+</section>
+
+<section>
+  <div class="sh"><div class="n">11</div><div><h2>Para arrancar</h2><p class="lede">Cinco cosas, ninguna de ellas cuesta dinero.</p></div></div>
+  <div class="grid g2">
+    <div class="card"><ul class="rl">
+      <li>Confirmar las tres cifras del guion contra el sistema: llantas en piso, fill rate y ventana cumplida del último mes cerrado.</li>
+      <li>Elegir el dealer que aparece en el cierre y pedirle permiso por escrito.</li>
+      <li>Decidir quién del equipo sale a cámara: dos o tres personas, con nombre.</li>
+      <li>Una fecha de rodaje con amanecer despejado y operación normal en la bodega — ni inventario ni día pico.</li>
+      <li>El video de referencia que te gustó, por un canal que no sea YouTube, para calibrar tono y duración.</li>
+    </ul></div>
+    <div class="card" style="border-color:var(--orange)"><h4>Lo que ya está hecho</h4><p>Identidad, paquete gráfico, tipografía y sistema de color vienen del manual de marca ya entregado; los datos del video salen del mismo sistema que alimenta el sitio. El rodaje no empieza de cero: solo le pone cara y movimiento a algo que ya está definido y medido.</p></div>
+  </div>
+</section>
+
+<div class="foot">
+  <div class="wm" style="font-size:clamp(1.3rem,3.4vw,2rem);color:var(--ink);max-width:24ch;line-height:1.08">Un día de rodaje. Siete piezas. Un año de contenido.</div>
+  <p style="max-width:62ch;margin-top:12px">Guion, storyboard y plan de producción del video corporativo de TireNexus · diciembre 2026. Las cifras marcadas se verifican contra el sistema antes de grabar la locución.</p>
+</div>
+
+</div>
